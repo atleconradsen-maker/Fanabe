@@ -18,7 +18,7 @@
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <script>
 /* auto-oppdatering: hent nyeste versjon når appen åpnes eller kommer tilbake i forgrunnen */
-(function(){var V='20261129221751',last=0;
+(function(){var V='20261130080334',last=0;
 function check(){var n=Date.now();if(n-last<15000)return;last=n;
 fetch('/Fanabe/version.json?t='+n,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
 if(j&&j.v&&j.v!==V){var k='fanabe-reload';try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v);}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){});}
@@ -386,6 +386,9 @@ footer .wrap{display:grid;gap:8px}
 .hpick b{font-family:var(--f-display);font-size:1.1rem}
 .hpick span{font-size:.88rem}
 body.hotelmode .golfbtn{background:var(--sunset)}
+.hmapwrap{margin-top:22px}.hmap{height:440px;border-radius:16px}@media (max-width:860px){.hmap{height:380px}}.hmapnote{font-size:.84rem;color:var(--muted);margin-top:6px}
+.mk-p i{display:block;width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-sizing:border-box;box-shadow:0 1px 4px rgba(0,0,0,.45);background:var(--ocean)}.mk-p.pk i{background:var(--sunset)}.mk-p b{display:block;transform:rotate(45deg);color:#fff;font:700 11px/20px var(--f-mono);text-align:center}
+.hpop{font-family:var(--f-body);display:grid;gap:3px;min-width:170px}.hpop b{font-size:14px}.hpop .st{color:#b07d00}.hpop small{color:#566a73}.hpop a{font-weight:700;text-decoration:none}
 @media (max-width:860px){.hpick{grid-template-columns:1fr}}
 
 /* fotoalbum (#album) */
@@ -1197,6 +1200,7 @@ body.albummode .golfbtn{background:var(--sunset)}
         <button class="hseg" type="button" data-hs="price" aria-pressed="false">Billigst</button>
         <button class="hseg" type="button" data-hs="dist" aria-pressed="false">Nærmest</button>
       </div>
+      <div class="hmapwrap"><div class="map lmap hmap" id="hotelmap" role="img" aria-label="Kart over hotellene"></div><p class="hmapnote"><span>Trykk på en nål for å se hotellet. Kartet følger valgene over.</span> <span>Hard Rock i Playa Paraíso ligger utenfor bildet; zoom ut for å se det.</span></p></div>
       <p class="hcount" id="hcount"></p>
       <div class="hotels" id="hotels"></div>
       <div class="hpick" style="margin-top:28px">
@@ -1438,11 +1442,11 @@ body.albummode .golfbtn{background:var(--sunset)}
     act:['Store suiter med egen stue og balkong. Tre bassenger (ett kun for voksne), takbaren Bubbles og en champagnebar for 16+. Mye underholdning og barneklubb, så det er et familiehotell med en voksenavdeling.','Large suites with a separate living room and balcony. Three pools (one adults only), the Bubbles rooftop bar and a 16+ champagne bar. Lots of entertainment and a kids club, so it is a family hotel with an adults section.'],
     plus:[['Romslige suiter','Spacious suites'],['Egen voksenavdeling med buffet og basseng','Adults section with its own buffet and pool']], minus:[['Svært delte meninger om maten','Very mixed views on the food'],['Familiehotell, travelt ved bassengene','Family hotel, busy pools'],['Bakke opp fra stranden','Uphill from the beach']],
     links:[['TripAdvisor','https://www.tripadvisor.com/Hotel_Review-d291406'],['Hotels.com','https://au.hotels.com/ho373827/labranda-suites-costa-adeje-adeje-spain']]},
-   {id:'guayarmina', n:'Guayarmina Princess', st:4, area:['Calle Londres 1, rett over gata for Lagos','Calle Londres 1, across the street from Lagos'], min:1, ai:true, adults:true, beach:['Ca. 2–3 min til Playa de Fañabé','About 2–3 min to Playa de Fañabé'],
+   {id:'guayarmina', n:'Guayarmina Princess', st:4, area:['Calle Londres, ca. 300 m sør for Lagos','Calle Londres, about 300 m south of Lagos'], min:2, ai:true, adults:true, beach:['Ca. 2–3 min til Playa de Fañabé','About 2–3 min to Playa de Fañabé'],
     ta:[4.4,'4 600+'], hc:[8.6,243], lo:180, hi:260, aiLo:270, aiHi:370,
     food:['Hovedbufféen Food Market har temakvelder (blant annet asiatisk og meksikansk), og det er mye tilbehør, sauser og dressinger. I kjøttrestauranten The Roast får man ett besøk per fire netter. Platinum-gjester har egen restaurant med bordservering. Mange skriver «varied and delicious» og «hot, varied and tasty», og faste gjester kommer tilbake for maten. Noen synes middagsmaten kan være kald og tørr, og kaffen får dårlig skussmål. Det står ikke tydelig om The Roast er med i all inclusive, og drikke etter kl. 23 koster ekstra.','The main Food Market buffet has theme nights (including Asian and Mexican), with plenty of sides, sauces and dressings. The Roast meat restaurant gives one visit per four nights. Platinum guests have their own restaurant with table service. Many write "varied and delicious" and "hot, varied and tasty", and repeat guests come back for the food. Some find the dinner food can be cold and dry, and the coffee gets poor marks. It is not clear whether The Roast is included in all inclusive, and drinks after 11 pm cost extra.'],
     act:['Kun voksne fra 16 år. Solsenger bestilles i appen dagen før (mange liker det, noen ikke). Oppvarmet og uoppvarmet basseng, takbaren Sunset, cocktailbaren 1988, spa (20 € per dag) og show de fleste kvelder. Lange bukser på middag.','Adults only, 16+. Sunbeds are booked in the app the day before (many like it, some do not). Heated and unheated pool, the Sunset rooftop bar, the 1988 cocktail bar, spa (€20 per day) and shows most evenings. Long trousers at dinner.'],
-    plus:[['Nærmest Lagos av alle, og nesten på stranden','Closest to Lagos of all, and almost on the beach'],['Kun voksne, og maten får mye ros','Adults only, and the food gets a lot of praise']], minus:[['The Roast bare én gang per fire netter','The Roast only once per four nights'],['Noe støy fra bassengområdet om kvelden','Some noise from the pool area in the evening']],
+    plus:[['Fem minutter å gå fra Lagos, og nesten på stranden','Five minutes on foot from Lagos, and almost on the beach'],['Kun voksne, og maten får mye ros','Adults only, and the food gets a lot of praise']], minus:[['The Roast bare én gang per fire netter','The Roast only once per four nights'],['Noe støy fra bassengområdet om kvelden','Some noise from the pool area in the evening']],
     links:[['TripAdvisor','https://www.tripadvisor.com/Hotel_Review-d530881'],['Hotellets side','https://www.princess-hotels.com/en/tenerife/guayarmina-princess/']], pick:true},
    {id:'anthelia', n:'Iberostar Selection Anthelia', st:5, area:['Playa de Fañabé, nabo til Lagos','Playa de Fañabé, next door to Lagos'], min:3, ai:true, adults:false, beach:['Ved stranden','Beachfront'],
     ta:[4.7,'5 900+'], hc:[9.4,868], lo:300, hi:420, aiLo:450, aiHi:600,
@@ -1523,9 +1527,9 @@ body.albummode .golfbtn{background:var(--sunset)}
     plus:[['Rimeligst på lista','Cheapest on the list'],['Veldig rent','Very clean']], minus:[['Slitte rom og bad','Dated rooms and bathrooms'],['Ujevn mat','Hit-and-miss food']],
     links:[['TripAdvisor','https://www.tripadvisor.co.uk/Hotel_Review-d500302']]}
   ];
-  var WALK={nivaria:3,anthelia:3,gffanabe:7,grancosta:8,victoria:8,sabila:10,guayarmina:1,hovimasuites:9,hovimacool:15,duque:15,tinerfe:20,vincci:20,riupalace:25,arecas:25,ziva:28,royal:35,h10palace:35,hardrock:0};
+  var WALK={nivaria:3,anthelia:3,gffanabe:7,grancosta:8,victoria:8,sabila:10,guayarmina:5,hovimasuites:7,hovimacool:8,duque:15,tinerfe:20,vincci:20,riupalace:25,arecas:25,ziva:28,royal:35,h10palace:35,hardrock:0};
   H.forEach(function(h){ h.walk=WALK[h.id]; });
-  var HTXT = {"Maks 10 min å gå":"Max 10 min walk","Maks 10 min med bil":"Max 10 min by car","Vis (velg flere):":"Show (pick several):","Nullstill":"Clear","min å gå":"min walk","for langt å gå":"too far to walk","Ingen hoteller passer alle valgene. Prøv å fjerne ett.":"No hotels match all choices. Try removing one.",
+  var HTXT = {"Trykk på en nål for å se hotellet. Kartet følger valgene over.":"Tap a pin to see the hotel. The map follows the choices above.","Kart over hotellene":"Map of the hotels","Hard Rock i Playa Paraíso ligger utenfor bildet; zoom ut for å se det.":"Hard Rock in Playa Paraíso is outside the view; zoom out to see it.","Maks 10 min å gå":"Max 10 min walk","Maks 10 min med bil":"Max 10 min by car","Vis (velg flere):":"Show (pick several):","Nullstill":"Clear","min å gå":"min walk","for langt å gå":"too far to walk","Ingen hoteller passer alle valgene. Prøv å fjerne ett.":"No hotels match all choices. Try removing one.",
     'Hoteller':'Hotels','Hoteller neste gang':'Hotels next time','Neste gang · 4–5 stjerner nær Fañabé':'Next time · 4–5 stars near Fañabé','Hvor bor vi':'Where do we stay','neste gang?':'next time?',
     '18 hoteller med minst fire stjerner, alle innen rundt ti minutter med bil fra Fañabé, og flere av dem kan dere gå til. Med gjestescore fra TripAdvisor og Hotels.com, hva folk sier om maten, hva som skjer på hotellet og omtrentlig pris for to i februar.':'18 hotels with at least four stars, all within about ten minutes by car from Fañabé, and several within walking distance. With guest scores from TripAdvisor and Hotels.com, what people say about the food, what goes on at the hotel and an approximate price for two in February.',
     'Vis:':'Show:','Alle':'All','All inclusive':'All inclusive','Kun voksne':'Adults only','5 stjerner':'5 stars','Sorter:':'Sort:','Best score':'Best rated','Billigst':'Cheapest','Nærmest':'Closest',
@@ -1580,6 +1584,7 @@ body.albummode .golfbtn{background:var(--sunset)}
         '<div class="ht-links">'+links+'</div></article>';
     }).join('');
     if (!list.length) document.getElementById('hotels').innerHTML = '<p class="hempty">Ingen hoteller passer alle valgene. Prøv å fjerne ett.</p>';
+    window.__hlist=list; if(window.__hmap) window.__hmap(list);
     if(window.__applyLang) window.__applyLang();
   }
   document.querySelectorAll('.hseg[data-hf]').forEach(function(b){
@@ -1702,6 +1707,56 @@ var FRUTER={"A":[[28.08657,-16.73642],[28.08647,-16.73641],[28.08643,-16.73646],
   relabel();
 })();
 
+</script>
+<script>
+/* ===== hotellkart (#hoteller): Leaflet + OSM. Posisjoner lest av OSM-kartet (nov. 2026) ===== */
+(function(){
+  if(!window.L) return;
+  var POS={lagos:[28.0868,-16.7360],guayarmina:[28.0845,-16.7350],sabila:[28.0843,-16.7342],hovimacool:[28.0832,-16.7335],
+    hovimasuites:[28.0892,-16.7341],anthelia:[28.0892,-16.7387],nivaria:[28.0886,-16.7373],gffanabe:[28.0903,-16.7354],
+    victoria:[28.0924,-16.7391],grancosta:[28.0934,-16.7361],duque:[28.0923,-16.7420],vincci:[28.0942,-16.7426],
+    arecas:[28.0950,-16.7458],riupalace:[28.0945,-16.7478],h10palace:[28.0968,-16.7494],royal:[28.1002,-16.7526],
+    tinerfe:[28.0720,-16.7318],ziva:[28.0751,-16.7337],hardrock:[28.1210,-16.7774]};
+  function en(){return document.documentElement.lang==='en'}
+  var map=null, layer=null, pending=null, el=document.getElementById('hotelmap');
+  if(!el) return;
+  function tiles(k){return k==='topo'
+    ? L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:17,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a>'})
+    : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});}
+  function init(){
+    map=L.map(el,{scrollWheelZoom:false,tap:true,zoomSnap:0.5}).setView([28.0885,-16.7390],15);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    tiles('street').addTo(map);
+    var lm=L.marker(POS.lagos,{icon:L.divIcon({className:'mk-h',html:'H',iconSize:[24,24]}),zIndexOffset:1000}).addTo(map);
+    lm.bindTooltip('Lagos de Fañabé',{permanent:true,direction:'right',className:'mlab',offset:[8,0]});
+    layer=L.layerGroup().addTo(map);
+    draw(pending||window.__hlist||[]);
+  }
+  function stars(n){return '★★★★★'.slice(0,n)}
+  function draw(list){
+    if(!map){pending=list;return;}
+    layer.clearLayers(); var pts=[POS.lagos];
+    list.forEach(function(h,i){
+      var p=POS[h.id]; if(!p) return; if(h.id!=='hardrock'||list.length<3) pts.push(p);
+      var m=L.marker(p,{icon:L.divIcon({className:'mk-p'+(h.pick?' pk':''),html:'<i><b>'+(i+1)+'</b></i>',iconSize:[24,24],iconAnchor:[12,29],popupAnchor:[0,-26]}),title:h.n});
+      m.bindPopup(function(){
+        var w=h.walk?(en()?'about '+h.walk+' min walk':'ca. '+h.walk+' min å gå'):(en()?'too far to walk':'for langt å gå');
+        var c=en()?'about '+h.min+' min by car':'ca. '+h.min+' min med bil';
+        return '<div class="hpop"><b>'+h.n+'</b><span class="st">'+stars(h.st)+'</span><small>'+(en()?h.area[1]:h.area[0])+'</small>'+
+          '<span>🚶 '+w+' · 🚗 '+c+'</span><span>TripAdvisor '+h.ta[0].toFixed(1).replace('.',',')+' · Hotels.com '+h.hc[0].toFixed(1).replace('.',',')+'</span>'+
+          '<a href="#h-'+h.id+'">'+(en()?'See the hotel ↓':'Se hotellet ↓')+'</a></div>';
+      });
+      m.addTo(layer);
+    });
+    if(pts.length>1) map.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:16});
+  }
+  window.__hmap=draw;
+  function check(){
+    var vis=!document.getElementById('hotelview').hidden;
+    if(vis&&!map) init(); else if(vis&&map) setTimeout(function(){map.invalidateSize()},50);
+  }
+  window.addEventListener('hashchange',check); check();
+})();
 </script>
 </body>
 </html>
