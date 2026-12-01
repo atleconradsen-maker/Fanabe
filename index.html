@@ -18,7 +18,7 @@
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <script>
 /* auto-oppdatering: hent nyeste versjon når appen åpnes eller kommer tilbake i forgrunnen */
-(function(){var V='20261130185930',last=0;
+(function(){var V='20261201115104',last=0;
 function check(){var n=Date.now();if(n-last<15000)return;last=n;
 fetch('/Fanabe/version.json?t='+n,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
 if(j&&j.v&&j.v!==V){var k='fanabe-reload';try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v);}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash);}}).catch(function(){});}
@@ -391,6 +391,9 @@ body.hotelmode .golfbtn{background:var(--sunset)}
 .lme a{display:flex!important;align-items:center;justify-content:center}.lme svg{width:18px;height:18px;fill:none;stroke:#333;stroke-width:2}.lme svg circle:first-child{fill:#333;stroke:none}.lme a[aria-pressed="true"] svg{stroke:#1a73e8}.lme a[aria-pressed="true"] svg circle:first-child{fill:#1a73e8}
 .mk-me{background:#1a73e8;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.2),0 1px 6px rgba(0,0,0,.4)}
 .lme-msg{position:absolute;left:54px;right:10px;top:10px;z-index:1001;background:rgba(255,255,255,.96);color:#14232b;border-radius:10px;padding:8px 10px;font:600 13px/1.35 var(--f-body);box-shadow:0 2px 8px rgba(0,0,0,.25)}.lme-msg[hidden]{display:none}
+.hnum{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;margin-right:8px;border-radius:50%;background:var(--ocean);color:#fff;font:700 .85rem/1 var(--f-mono);vertical-align:3px}.ht.top .hnum{background:var(--sunset)}
+.hfav{font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer}.hfav[aria-pressed="true"]{background:#fde2ea;border:1px solid #fde2ea;color:#c2185b}
+.mk-p em{position:absolute;right:-9px;top:-11px;font:700 14px/1 sans-serif;font-style:normal;color:#e91e63;text-shadow:0 0 2px #fff,0 0 2px #fff}
 .hpop{font-family:var(--f-body);display:grid;gap:3px;min-width:170px}.hpop b{font-size:14px}.hpop .st{color:#b07d00}.hpop small{color:#566a73}.hpop a{font-weight:700;text-decoration:none}
 @media (max-width:860px){.hpick{grid-template-columns:1fr}}
 
@@ -1191,6 +1194,7 @@ body.albummode .golfbtn{background:var(--sunset)}
       </div>
       <div class="htools" role="group" aria-label="Filter">
         <span>Vis (velg flere):</span>
+        <button class="hseg" type="button" data-hf="fav" aria-pressed="false">♥ <span>Favoritter</span></button>
         <button class="hseg" type="button" data-hf="ai" aria-pressed="false">All inclusive</button>
         <button class="hseg" type="button" data-hf="ad" aria-pressed="false">Kun voksne</button>
         <button class="hseg" type="button" data-hf="5" aria-pressed="false">5 stjerner</button>
@@ -1203,7 +1207,7 @@ body.albummode .golfbtn{background:var(--sunset)}
         <button class="hseg" type="button" data-hs="price" aria-pressed="false">Billigst</button>
         <button class="hseg" type="button" data-hs="dist" aria-pressed="false">Nærmest</button>
       </div>
-      <div class="hmapwrap"><div class="map lmap hmap" id="hotelmap" role="img" aria-label="Kart over hotellene"></div><p class="hmapnote"><span>Trykk på en nål for å se hotellet. Kartet følger valgene over.</span> <span>Hard Rock i Playa Paraíso ligger utenfor bildet; zoom ut for å se det.</span></p></div>
+      <div class="hmapwrap"><div class="map lmap hmap" id="hotelmap" role="img" aria-label="Kart over hotellene"></div><p class="hmapnote"><span>Trykk på en nål for å se hotellet. Kartet følger valgene over.</span> <span>Oransje nål og «Anbefalt» betyr at hotellet er ett av de fire beste valgene for mat, score og pris. ♥ er deres egne favoritter, og de lagres på telefonen.</span> <span>Hard Rock i Playa Paraíso ligger utenfor bildet; zoom ut for å se det.</span></p></div>
       <p class="hcount" id="hcount"></p>
       <div class="hotels" id="hotels"></div>
       <div class="hpick" style="margin-top:28px">
@@ -1536,7 +1540,7 @@ body.albummode .golfbtn{background:var(--sunset)}
     'Hoteller':'Hotels','Hoteller neste gang':'Hotels next time','Neste gang · 4–5 stjerner nær Fañabé':'Next time · 4–5 stars near Fañabé','Hvor bor vi':'Where do we stay','neste gang?':'next time?',
     '18 hoteller med minst fire stjerner, alle innen rundt ti minutter med bil fra Fañabé, og flere av dem kan dere gå til. Med gjestescore fra TripAdvisor og Hotels.com, hva folk sier om maten, hva som skjer på hotellet og omtrentlig pris for to i februar.':'18 hotels with at least four stars, all within about ten minutes by car from Fañabé, and several within walking distance. With guest scores from TripAdvisor and Hotels.com, what people say about the food, what goes on at the hotel and an approximate price for two in February.',
     'Vis:':'Show:','Alle':'All','All inclusive':'All inclusive','Kun voksne':'Adults only','5 stjerner':'5 stars','Sorter:':'Sort:','Best score':'Best rated','Billigst':'Cheapest','Nærmest':'Closest',
-    'Vårt forslag':'Our pick','Mest for pengene':'Best value','Voksen-luksus med all inclusive':'Adult luxury with all inclusive','Unne seg skikkelig':'A proper treat',
+    'Anbefalt':'Recommended','Favoritt':'Favourite','Gjør til favoritt':'Make favourite','Favoritter':'Favourites','Oransje nål og «Anbefalt» betyr at hotellet er ett av de fire beste valgene for mat, score og pris. ♥ er deres egne favoritter, og de lagres på telefonen.':'An orange pin and "Recommended" mean the hotel is one of the four best picks for food, score and price. ♥ marks your own favourites, saved on this phone.','Mest for pengene':'Best value','Voksen-luksus med all inclusive':'Adult luxury with all inclusive','Unne seg skikkelig':'A proper treat',
     'H10 Gran Tinerfe: kun voksne, all inclusive, livemusikk og rett på promenaden.':'H10 Gran Tinerfe: adults only, all inclusive, live music and right on the promenade.',
     'Iberostar Selection Sábila: 5 stjerner, kun voksne, og maten får mye skryt.':'Iberostar Selection Sábila: 5 stars, adults only, and the food gets lots of praise.',
     'Royal Hideaway Corales Beach: høyest score, kun voksne og Michelin-mat.':'Royal Hideaway Corales Beach: highest scores, adults only and Michelin food.',
@@ -1554,6 +1558,14 @@ body.albummode .golfbtn{background:var(--sunset)}
   function g(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
   function eur(a,b){ return a ? '<b>'+kr(a)+'–'+kr(b)+' kr</b><small>'+g(a)+'–'+g(b)+' €</small>' : ''; }
   function stars(n){ return '★★★★★'.slice(0,n); }
+  var FAV={}; try{ FAV=JSON.parse(localStorage.getItem('fanabe-fav')||'{}')||{}; }catch(e){}
+  window.__FAV=FAV;
+  document.getElementById('hotels').addEventListener('click',function(e){
+    var b=e.target.closest('.hfav'); if(!b) return;
+    var id=b.dataset.fav; if(FAV[id]) delete FAV[id]; else FAV[id]=1;
+    try{ localStorage.setItem('fanabe-fav',JSON.stringify(FAV)); }catch(x){}
+    hrender();
+  });
   function hrender(){
     var on = [].map.call(document.querySelectorAll('.hseg[data-hf][aria-pressed="true"]'),function(b){return b.dataset.hf;});
     var d = (document.querySelector('.hdseg[aria-pressed="true"]')||{dataset:{hd:'all'}}).dataset.hd;
@@ -1562,14 +1574,14 @@ body.albummode .golfbtn{background:var(--sunset)}
     var list = H.filter(function(h){
       if (d==='walk' && !(h.walk && h.walk<=10)) return false;
       if (d==='car' && h.min>10) return false;
-      return on.every(function(k){ return k==='tv'?!!h.ops : k==='ai'?h.ai : k==='ad'?h.adults : k==='5'?h.st===5 : true; });
+      return on.every(function(k){ return k==='fav'?!!FAV[h.id] : k==='tv'?!!h.ops : k==='ai'?h.ai : k==='ad'?h.adults : k==='5'?h.st===5 : true; });
     });
     var sc = function(h){ return h.hc[0]; };
     if (sk==='price') list.sort(function(a,b){ return (a.lo||a.aiLo)-(b.lo||b.aiLo); });
     else if (sk==='dist') list.sort(function(a,b){ return (a.walk||99)-(b.walk||99) || a.min-b.min; });
     else list.sort(function(a,b){ return sc(b)-sc(a) || (b.ta[0]-a.ta[0]); });
     document.getElementById('hcount').innerHTML = '<span>'+list.length+'</span> <span>hotell</span>';
-    document.getElementById('hotels').innerHTML = list.map(function(h){
+    document.getElementById('hotels').innerHTML = list.map(function(h,i){
       var chips = (h.ai?'<span class="ai">All inclusive</span>':'<span>Ikke all inclusive</span>')+(h.adults?'<span class="ad">Kun voksne</span>':'')+'<span class="gf">🚶 '+(h.walk?'ca. '+h.walk+' <span>min å gå</span>':'<span>for langt å gå</span>')+'</span><span class="gf">🚗 ca. '+h.min+' <span>min med bil</span></span>';
       var rate = '<div><b>'+(h.ta[0]?h.ta[0].toFixed(1).replace('.',',')+'/5':'–')+'</b><small>TripAdvisor'+(h.ta[1]?' · '+h.ta[1]+' ':'')+(h.ta[1]?'<span>anmeldelser</span>':'')+'</small></div>'+
                  '<div><b>'+h.hc[0].toFixed(1).replace('.',',')+'/10</b><small>Hotels.com'+(h.hc[1]?' · '+h.hc[1]+' ':'')+(h.hc[1]?'<span>anmeldelser</span>':'')+'</small></div>';
@@ -1579,8 +1591,8 @@ body.albummode .golfbtn{background:var(--sunset)}
       var links = h.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' →</a>'}).join('');
       var mq = h.n + ', ' + (h.id==='hardrock'?'Playa Paraíso':'Costa Adeje') + ', Tenerife';
       links = '<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mq)+'" target="_blank" rel="noopener">📍 <span>Se på kart</span></a>' + links;
-      return '<article class="ht'+(h.pick?' top':'')+'" id="h-'+h.id+'"><div class="ht-h"><div><h3>'+h.n+'</h3><p class="ht-where"><span>'+h.area[0]+'</span> · <span>'+h.beach[0]+'</span></p></div><span class="ht-stars" aria-label="'+h.st+' stjerner">'+stars(h.st)+'</span></div>'+
-        '<div class="ht-chips">'+chips+(h.pick?'<span class="ai">Vårt forslag</span>':'')+'</div><div class="ht-rate">'+rate+'</div>'+
+      return '<article class="ht'+(h.pick?' top':'')+'" id="h-'+h.id+'"><div class="ht-h"><div><h3><span class="hnum">'+(i+1)+'</span>'+h.n+'</h3><p class="ht-where"><span>'+h.area[0]+'</span> · <span>'+h.beach[0]+'</span></p></div><span class="ht-stars" aria-label="'+h.st+' stjerner">'+stars(h.st)+'</span></div>'+
+        '<div class="ht-chips"><button class="hfav" type="button" data-fav="'+h.id+'" aria-pressed="'+(FAV[h.id]?'true':'false')+'">'+(FAV[h.id]?'♥ <span>Favoritt</span>':'♡ <span>Gjør til favoritt</span>')+'</button>'+chips+(h.pick?'<span class="ai">Anbefalt</span>':'')+'</div><div class="ht-rate">'+rate+'</div>'+
         '<div class="ht-sec"><h4>Maten</h4><p>'+h.food[0]+'</p></div><div class="ht-sec"><h4>På hotellet</h4><p>'+h.act[0]+'</p></div>'+
         '<div class="ht-sec"><h4>Folk sier</h4><ul class="ht-say">'+say+'</ul></div>'+
         '<div class="ht-price"><div class="pr"><span class="pl">Halvpensjon / frokost</span><span class="pv">'+p1+'</span></div><div class="pr"><span class="pl">All inclusive</span><span class="pv">'+p2+'</span></div><p class="pn">per uke (7 netter) for to i februar, uten fly</p></div>'+(h.ops?'<div class="ht-ops"><span>Selges hos:</span> '+h.ops.map(function(o){return '<a href="'+o[1]+'" target="_blank" rel="noopener">'+o[0]+'</a>'}).join(' · ')+(h.pkg?'<p>'+h.pkg[0]+'</p>':'')+'</div>':'<div class="ht-ops muted"><span>Ikke funnet hos TUI eller Ving</span></div>')+''+
@@ -1788,11 +1800,11 @@ var FRUTER={"A":[[28.08657,-16.73642],[28.08647,-16.73641],[28.08643,-16.73646],
     layer.clearLayers(); var pts=[POS.lagos];
     list.forEach(function(h,i){
       var p=POS[h.id]; if(!p) return; if(h.id!=='hardrock'||list.length<3) pts.push(p);
-      var m=L.marker(p,{icon:L.divIcon({className:'mk-p'+(h.pick?' pk':''),html:'<i><b>'+(i+1)+'</b></i>',iconSize:[24,24],iconAnchor:[12,29],popupAnchor:[0,-26]}),title:h.n});
+      var m=L.marker(p,{icon:L.divIcon({className:'mk-p'+(h.pick?' pk':''),html:'<i><b>'+(i+1)+'</b></i>'+((window.__FAV||{})[h.id]?'<em>♥</em>':''),iconSize:[24,24],iconAnchor:[12,29],popupAnchor:[0,-26]}),title:h.n});
       m.bindPopup(function(){
         var w=h.walk?(en()?'about '+h.walk+' min walk':'ca. '+h.walk+' min å gå'):(en()?'too far to walk':'for langt å gå');
         var c=en()?'about '+h.min+' min by car':'ca. '+h.min+' min med bil';
-        return '<div class="hpop"><b>'+h.n+'</b><span class="st">'+stars(h.st)+'</span><small>'+(en()?h.area[1]:h.area[0])+'</small>'+
+        return '<div class="hpop"><b>'+(i+1)+'. '+h.n+((window.__FAV||{})[h.id]?' ♥':'')+'</b><span class="st">'+stars(h.st)+'</span><small>'+(en()?h.area[1]:h.area[0])+'</small>'+
           '<span>🚶 '+w+' · 🚗 '+c+'</span><span>TripAdvisor '+h.ta[0].toFixed(1).replace('.',',')+' · Hotels.com '+h.hc[0].toFixed(1).replace('.',',')+'</span>'+
           '<a href="#h-'+h.id+'">'+(en()?'See the hotel ↓':'Se hotellet ↓')+'</a></div>';
       });
